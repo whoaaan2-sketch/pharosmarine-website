@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 const products = [
@@ -22,6 +22,25 @@ function Photo({src,alt,className='',priority=false}:{src:string;alt:string;clas
 export default function Home() {
   const [active,setActive] = useState(0);
   const [menu,setMenu] = useState(false);
+  useEffect(() => {
+    const main = document.getElementById('home');
+    const technology = document.getElementById('technology');
+    if (!main || !technology) return;
+    const alignOceanGradient = () => {
+      const bounds = main.getBoundingClientRect();
+      const depth = 100 * (technology.getBoundingClientRect().top - bounds.top) / Math.max(bounds.height, 1);
+      main.style.setProperty('--sea-mist', Math.max(8, depth - 17) + '%');
+      main.style.setProperty('--sea-mid', Math.max(12, depth - 8) + '%');
+      main.style.setProperty('--sea-technology', depth + '%');
+      main.style.setProperty('--sea-deep', Math.min(92, depth + 25) + '%');
+    };
+    alignOceanGradient();
+    const observer = new ResizeObserver(alignOceanGradient);
+    observer.observe(main);
+    for (const section of main.children) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   const product = products[active];
   return (
     <>
@@ -38,7 +57,7 @@ export default function Home() {
       <main id="home">
         <section className="hero">
           <div className="shell masthead">
-            <div className="hero-showcase"><Image src="/images/operation.jpg" alt="파로스마린 추진 시스템 적용 선박의 실제 수상 운항" fill sizes="(max-width: 767px) 100vw, 1200px" className="hero-showcase-image" priority /></div>
+
             <div className="masthead-caption"><span>MARINE PROPULSION</span><span>ULSAN · KOREA</span></div>
           </div>
           <div className="shell hero-layout">

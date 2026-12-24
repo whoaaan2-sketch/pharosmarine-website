@@ -27,7 +27,7 @@ export default function Home() {
     <>
       <header className="site-header">
         <div className="shell header-inner flex items-center justify-between">
-          <a href="#home" className="brand" aria-label="파로스마린 홈"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span>PHAROS<span className="brand-sub">MARINE</span></span></a>
+          <a href="#home" className="brand" aria-label="파로스마린 홈"><Image src="/images/pharos-logo.png" alt="파로스마린 공식 로고" width={1567} height={336} className="brand-logo" priority /></a>
           <nav className="desktop-nav flex items-center gap-8" aria-label="주 메뉴">{nav.map(([label,href])=><a href={href} key={href}>{label}</a>)}</nav>
           <a href="#contact" className="button primary header-cta">도입 문의 <span aria-hidden="true">↗</span></a>
           <button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label={menu?'메뉴 닫기':'메뉴 열기'} aria-expanded={menu}>{menu?'×':'☰'}</button>
@@ -38,7 +38,7 @@ export default function Home() {
       <main id="home">
         <section className="hero">
           <div className="shell masthead">
-            <div className="hero-wordmark" aria-hidden="true">PHAROS <span>MARINE</span></div>
+            <div className="hero-wordmark"><Image src="/images/pharos-logo.png" alt="파로스마린 공식 로고" width={1567} height={336} className="hero-logo" priority /></div>
             <div className="masthead-caption"><span>MARINE PROPULSION</span><span>ULSAN · KOREA</span></div>
           </div>
           <div className="shell hero-layout">
@@ -87,7 +87,7 @@ export default function Home() {
         <section id="about" className="about-band"><div className="shell about-grid"><div><p className="eyebrow">PHAROS MARINE · ULSAN, KOREA</p><h2>새로운 선박이 아닌,<br/>새로운 움직임.</h2></div><div><p>파로스마린은 2021년 울산에서 설립된 해양 추진 기술 기업입니다. 운항 중인 선박의 전동화를 돕는 설계·시스템 통합·현장 설치 솔루션을 개발합니다.</p><div className="recognition"><a href="https://pier71.sg/startup/pharos-marine-inc/" target="_blank" rel="noreferrer">PIER71 · Singapore ↗</a><a href="https://kicdc.org/en/sub/program/summit.php" target="_blank" rel="noreferrer">KIC DC Tech Summit ↗</a></div></div></div></section>
         <section id="contact" className="contact section shell"><p className="eyebrow">LET'S WORK TOGETHER</p><h2>당신의 선박에<br/>새로운 동력을.</h2><p>선박 운영사, 조선소, 정부기관 및 기술 파트너와<br className="desktop-break"/> 추진 시스템 전환을 함께 협의합니다.</p><div className="flex justify-center flex-wrap gap-3"><a href="mailto:contact@pharosmarine.kr?subject=Pharos%20Marine%20%EC%A0%9C%ED%92%88%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98" className="button primary">이메일 문의하기 ↗</a><a href="https://pharosmarine.kr/" target="_blank" rel="noreferrer" className="button outline">공식 홈페이지 ↗</a></div><a className="contact-email" href="mailto:contact@pharosmarine.kr">contact@pharosmarine.kr</a></section>
       </main>
-      <footer><div className="shell footer-wordmark" aria-hidden="true">PHAROS <span>MARINE</span></div><div className="shell footer-grid"><div><a className="brand" href="#home"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span>PHAROS<span className="brand-sub">MARINE</span></span></a><p>주식회사 파로스마린<br/>울산광역시 남구 정광로 8, 102호</p></div><div><p>사업자등록번호 760-81-02318<br/>contact@pharosmarine.kr</p><p>제품 이미지 및 사양 출처: <a href="https://pharosmarine.kr/" target="_blank" rel="noreferrer">공식 홈페이지</a></p></div><p className="footer-note">© 2026 Pharos Marine. 제품 정보는 공식 자료 및 공개 보도를 바탕으로 정리했습니다.</p></div></footer>
+      <footer><div className="shell footer-wordmark"><Image src="/images/pharos-logo.png" alt="파로스마린 공식 로고" width={1567} height={336} className="footer-logo" /></div><div className="shell footer-grid"><div><p>주식회사 파로스마린<br/>울산광역시 남구 정광로 8, 102호</p></div><div><p>사업자등록번호 760-81-02318<br/>contact@pharosmarine.kr</p><p>제품 이미지 및 사양 출처: <a href="https://pharosmarine.kr/" target="_blank" rel="noreferrer">공식 홈페이지</a></p></div><p className="footer-note">© 2026 Pharos Marine. 제품 정보는 공식 자료 및 공개 보도를 바탕으로 정리했습니다.</p></div></footer>
     </>
   );
 }

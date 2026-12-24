@@ -27,3 +27,5 @@
 공개 전 제품 사양·사업 단계 및 이미지 사용 허가를 확인하세요. 문의는 공식 회사 이메일 연결 방식이며 별도 서버나 메일 전송 서비스는 없습니다.
 
 공식 로고: public/images/pharos-logo.png (파로스마린 공식 홈페이지 헤더 원본 PNG).
+
+수소 선외기 전체 렌더링: 파로스마린 초기 공식 제품 소개 페이지(https://pharos.imweb.me/), 원본 https://cdn.imweb.me/thumbnail/20230302/df2a3beaa4701.png — 초기 프로토타입 디자인 이미지.

@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 
 const products = [
   { id:'rim', en:'Rim-Driven Propulsion', name:'림구동 추진 시스템', image:'/images/rim.png', intro:'한 개의 림, 더 정교한 움직임.', description:'모터와 프로펠러를 외곽 림에 통합한 샤프트리스 구조. 기계적 연결 부품을 줄여 고신뢰 운항 환경을 위한 전기 추진을 제공합니다.', specs:[['추진 구조','샤프트리스 림구동'],['에너지 효율','7% 이상 개선*'],['적용 분야','특수선 · OEM · 레트로핏']], tag:'고효율 · 저소음'},
   { id:'electric', en:'Electric Outboard', name:'전기 선외기', image:'/images/electric.png', intro:'익숙한 선박, 새로운 동력.', description:'기존 내연기관 선외기의 클램프 마운트에 호환되는 드롭인 설계. 배터리와 제어 시스템을 결합해 소형 선박과 선단의 전동화를 지원합니다.', specs:[['설치 방식','기존 마운트 호환'],['설치 소요','약 4–6시간*'],['적용 분야','소형 어선 · 관광선 · 통근선']], tag:'드롭인 · 전동화'},
-  { id:'hydrogen', en:'Hydrogen Outboard', name:'수소 선외기', image:'/images/hydrogen.png', intro:'더 먼 항해를 위한 새로운 에너지.', description:'연료전지가 지속 전력을 공급하고 배터리가 순간 출력을 보완하는 FC-PHEV 구조. 해수 열교환 기술로 장거리·특수 임무를 위한 추진 솔루션을 개발합니다.', specs:[['에너지 구조','연료전지 + 배터리'],['실해역 시험','25 kW*'],['개발 상태','시제품 검증 · 양산 준비']], tag:'FC-PHEV · 열관리'}
+  { id:'hydrogen', en:'Hydrogen Outboard', name:'수소 선외기', image:'/images/hydrogen-full.png', intro:'더 먼 항해를 위한 새로운 에너지.', description:'연료전지가 지속 전력을 공급하고 배터리가 순간 출력을 보완하는 FC-PHEV 구조. 해수 열교환 기술로 장거리·특수 임무를 위한 추진 솔루션을 개발합니다.', specs:[['에너지 구조','연료전지 + 배터리'],['실해역 시험','25 kW*'],['개발 상태','시제품 검증 · 양산 준비']], tag:'FC-PHEV · 열관리'}
 ];
 const nav = [['제품','#products'],['기술','#technology'],['글로벌 사업','#projects'],['기업 소개','#about']];
 const milestones = [
@@ -16,12 +16,68 @@ const milestones = [
 ];
 
 function Photo({src,alt,className='',priority=false}:{src:string;alt:string;className?:string;priority?:boolean}) {
-  return <Image src={src} alt={alt} width={1600} height={900} priority={priority} className={className} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 900px"/>;
+  return <Image src={src} alt={alt} width={src.includes("hydrogen-full") ? 1160 : 1600} height={src.includes("hydrogen-full") ? 1810 : src.includes("electric.png") ? 1131 : 900} priority={priority} className={className} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 900px"/>;
+}
+
+function ProductWaves() {
+  return <div className="product-waves" aria-hidden="true"><span/><span/><span/></div>;
 }
 
 export default function Home() {
   const [active,setActive] = useState(0);
   const [menu,setMenu] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stages = document.querySelectorAll<HTMLElement>('.hero-art, .product-image, .detail-photo');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRatio >= .20) entry.target.classList.add('wave-active');
+        else entry.target.classList.remove('wave-active');
+      }
+    }, { threshold: [0, .20, .45] });
+    stages.forEach(stage => observer.observe(stage));
+    return () => observer.disconnect();
+  }, [active]);
+
+  useEffect(() => {
+    const main = document.getElementById('home');
+    if (!main || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const updateDepth = () => {
+      const distance = Math.max(1, main.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / distance));
+      main.style.setProperty('--bubble-depth', String(Math.max(0, Math.min(.86, progress * 1.15 - .07))));
+      frame = 0;
+    };
+    const requestDepth = () => { if (!frame) frame = window.requestAnimationFrame(updateDepth); };
+    updateDepth();
+    window.addEventListener('scroll', requestDepth, { passive: true });
+    window.addEventListener('resize', requestDepth);
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.stat, .section-heading, .product-card, .media-card, .process-step, .project-card, .about-grid > div, .contact h2, .contact > p, .contact > .flex, .footer-logo-wrap, .footer-grid'));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ocean-revealed');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
+    for (const item of items) {
+      if (item.getBoundingClientRect().top > window.innerHeight - 24) {
+        item.classList.add('ocean-reveal');
+        observer.observe(item);
+      }
+    }
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', requestDepth);
+      window.removeEventListener('resize', requestDepth);
+      if (frame) window.cancelAnimationFrame(frame);
+      items.forEach(item => item.classList.remove('ocean-reveal', 'ocean-revealed'));
+      main.style.removeProperty('--bubble-depth');
+    };
+  }, []);
+
   useEffect(() => {
     const main = document.getElementById('home');
     const technology = document.getElementById('technology');
@@ -55,6 +111,10 @@ export default function Home() {
       </header>
 
       <main id="home">
+        <div className="ocean-bubbles" aria-hidden="true">
+          {[[3,18,15,-4,20],[8,30,21,-14,-26],[13,9,13,-7,26],[18,14,18,-11,-20],[24,7,15,-9,14],[32,12,22,-18,-26],[42,8,17,-9,20],[55,12,24,-5,-18],[65,11,19,-16,22],[74,16,18,-8,-20],[81,28,22,-15,26],[87,12,15,-10,-20],[93,20,18,-12,22],[97,34,23,-4,-26],[5,8,12,-11,15],[16,23,25,-19,24],[90,9,14,-5,-19],[96,12,17,-14,25],[80,6,16,-3,-15],[28,7,22,-13,22]].map(([x,size,duration,delay,drift],i)=><span className="ocean-bubble" key={i} style={{'--bubble-x':x+'%','--bubble-size':size+'px','--bubble-duration':duration+'s','--bubble-delay':delay+'s','--bubble-drift':drift+'px'} as CSSProperties}/>) }
+        </div>
+
         <section className="hero">
           <div className="shell masthead">
 
@@ -66,7 +126,7 @@ export default function Home() {
               <p className="hero-description">기존 선박에 새로운 동력을.<br/>림구동·전기·수소 기술로 지속가능한 항해를 설계합니다.</p>
               <div className="flex flex-wrap gap-3 hero-buttons"><a className="button primary" href="#products">제품 살펴보기 <span>↗</span></a><a className="button outline" href="#contact">사업 제휴 문의</a></div>
             </div>
-            <div className="hero-art">
+            <div className="hero-art"><ProductWaves/>
               <Photo src="/images/rim.png" alt="파로스마린 샤프트리스 림구동 전기 추진기" className="hero-image" priority/>
               <div className="hero-art-caption"><span>RIM-DRIVEN PROPULSION</span><span>SHAFTLESS · ELECTRIC</span></div>
             </div>
@@ -82,10 +142,10 @@ export default function Home() {
         <section id="products" className="section shell">
           <div className="section-heading"><div><p className="eyebrow">OUR TECHNOLOGY</p><h2>세 가지 기술.<br/>하나의 전환 기준.</h2></div><p>운항 환경에 맞는 추진 솔루션을 선택하세요.<br/>모든 제품에는 기존 선박을 활용하는 전환 철학이 담겨 있습니다.</p></div>
           <div className="product-grid grid grid-cols-1 md:grid-cols-3 gap-4" role="group" aria-label="추진 솔루션 선택">
-            {products.map((p,i)=><button key={p.id} className={'product-card '+(active===i?'selected':'')} aria-pressed={active===i} onClick={()=>setActive(i)}><div className="product-image"><Photo src={p.image} alt={p.name+' 제품 렌더링'}/></div><div className="product-card-copy"><p className="small-label">{p.en}</p><h3>{p.name}</h3><span className="product-tag">{p.tag}</span><span className="open-indicator" aria-hidden="true">{active===i?'−':'+'}</span></div></button>)}
+            {products.map((p,i)=><button key={p.id} className={'product-card '+(active===i?'selected':'')} aria-pressed={active===i} onClick={()=>setActive(i)}><div className={"product-image"+(p.image.includes("hydrogen-full")?" hydrogen-portrait":p.image.includes("electric.png")?" electric-stage":" rim-stage")}><ProductWaves/><Photo src={p.image} alt={p.name+' 제품 렌더링'}/></div><div className="product-card-copy"><p className="small-label">{p.en}</p><h3>{p.name}</h3><span className="product-tag">{p.tag}</span><span className="open-indicator" aria-hidden="true">{active===i?'−':'+'}</span></div></button>)}
           </div>
           <div className="product-detail" aria-live="polite" key={product.id}>
-            <div className="detail-photo"><Photo src={product.image} alt={product.name+' 상세 이미지'}/></div>
+            <div className={"detail-photo"+(product.image.includes("hydrogen-full")?" hydrogen-portrait":product.image.includes("electric.png")?" electric-stage":" rim-stage")}><ProductWaves/><Photo src={product.image} alt={product.name+' 상세 이미지'}/>{product.image.includes("hydrogen-full")&&<span className="prototype-note">초기 프로토타입 디자인</span>}</div>
             <div className="detail-content"><p className="eyebrow">{product.en}</p><h3>{product.intro}</h3><p>{product.description}</p><dl className="specs">{product.specs.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><a href="#contact" className="text-link">{product.name} 도입 문의 ↗</a></div>
           </div>
         </section>

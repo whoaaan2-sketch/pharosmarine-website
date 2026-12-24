@@ -1,6 +1,6 @@
 # pharosmarine-website
 
-파로스마린 제품 홍보용 반응형 Next.js 웹사이트입니다. App Router, TypeScript, React, Tailwind CSS v4 기반이며 다크 하드웨어 쇼케이스 콘셉트를 사용합니다.
+파로스마린 제품 홍보용 반응형 Next.js 웹사이트입니다. App Router, TypeScript, React, Tailwind CSS v4 기반이며 밝은 해양 에디토리얼 콘셉트를 사용합니다. 새 DESIGN.md의 시각 원칙을 참조하여 하늘색·크림 히어로, 잉크색 타이포그래피, 하드 에지 제품 패널, 제한적인 테라코타 포인트 및 미드나이트 기술 섹션으로 구성했습니다.
 
 ## 개발 시작
 

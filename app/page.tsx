@@ -31,10 +31,10 @@ export default function Home() {
     const stages = document.querySelectorAll<HTMLElement>('.hero-art, .product-image, .detail-photo');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting && entry.intersectionRatio >= .20) entry.target.classList.add('wave-active');
-        else entry.target.classList.remove('wave-active');
+        if (entry.isIntersecting && entry.intersectionRatio >= .28) entry.target.classList.add('wave-active');
+        else if (!entry.isIntersecting) entry.target.classList.remove('wave-active');
       }
-    }, { threshold: [0, .20, .45] });
+    }, { threshold: [0, .28, .55] });
     stages.forEach(stage => observer.observe(stage));
     return () => observer.disconnect();
   }, [active]);

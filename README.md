@@ -11,9 +11,9 @@
 
 ## 구성
 
-- app/page.tsx: 반응형 메인 페이지, 제품 상세 선택, 모바일 메뉴, 기술 및 글로벌 사업 콘텐츠
+- app/marine-site.tsx: 반응형 메인 페이지, 제품 상세 선택, 모바일 메뉴, 기술 및 글로벌 사업 콘텐츠
 - app/globals.css: Tailwind 테마와 커스텀 디자인 시스템
-- app/layout.tsx: 메타데이터 및 전역 레이아웃
+- app/(default)/layout.tsx 및 app/[locale]/layout.tsx: 메타데이터 및 전역 레이아웃
 - public/images/: 파로스마린 공식 사이트 제품 및 기술 이미지
 
 ## 자료 출처
@@ -29,3 +29,14 @@
 공식 로고: public/images/pharos-logo.png (파로스마린 공식 홈페이지 헤더 원본 PNG).
 
 수소 선외기 전체 렌더링: 파로스마린 초기 공식 제품 소개 페이지(https://pharos.imweb.me/), 원본 https://cdn.imweb.me/thumbnail/20230302/df2a3beaa4701.png — 초기 프로토타입 디자인 이미지.
+
+
+## Multilingual pages / 다국어 페이지
+
+The site supports Korean, English and Vietnamese with independent chapter pages.
+
+- Home: /ko, /en, /vi (the root defaults to Korean).
+- Chapters: products, technology, projects, about, contact.
+- Example: /en/products or /vi/products. The language selector keeps the current chapter.
+- Translation dictionary: app/i18n.ts. Product content, images and animation are shared through app/marine-site.tsx.
+- Build: npm run build. Start: npm run start. Route smoke test (while the server is running): npm run test:routes.

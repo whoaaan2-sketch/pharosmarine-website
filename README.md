@@ -40,3 +40,11 @@ The site supports Korean, English and Vietnamese with independent chapter pages.
 - Example: /en/products or /vi/products. The language selector keeps the current chapter.
 - Translation dictionary: app/i18n.ts. Product content, images and animation are shared through app/marine-site.tsx.
 - Build: npm run build. Start: npm run start. Route smoke test (while the server is running): npm run test:routes.
+
+## 2026 product data and marine assistant
+
+The product catalogue and 2026 company profile supplied by the project owner are summarized in app/catalog-content.ts. Product prices are indicative; preliminary models and planned projects are labelled. Internal IR fundraising and unpublished business details are not included. The source files themselves are not published.
+
+The sidebar and assistant are available on all localized pages. Catalogue Q&A works without a key (local search, not a generative model). To enable optional generative AI, configure the following *server-side* environment variables in the hosting environment or Codespaces secrets and restart the server: PHAROS_AI_ENABLED=true, OPENAI_API_KEY, and optionally PHAROS_AI_MODEL. Never put the key in client code or commit it. AI is disabled by default; requests may be billable if enabled. Configure shared rate limiting and provider spending limits before public rollout. If the model fails, the local catalogue answer is used. The assistant is not an engineering guarantee or formal quotation.
+
+Assistant checks: run npm run test:assistant with the server running. The smoke test exercises all three languages, follow-up model references, unsupported questions, and input validation.

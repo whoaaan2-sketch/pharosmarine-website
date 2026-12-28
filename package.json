@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test:routes": "node scripts/smoke-routes.mjs"
+    "test:routes": "node scripts/smoke-routes.mjs",
+    "test:assistant": "node scripts/smoke-assistant.mjs"
   },
   "dependencies": {
     "next": "latest",
